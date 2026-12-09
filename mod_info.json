@@ -1,0 +1,16 @@
+{
+  "id": "reavers",
+  "name": "Reavers - Terror from the Black",
+  "author": "Chewbaccabra",
+  "version": {
+    "major": 1,
+    "minor": 0,
+    "patch": 0
+  },
+  "description": "Adds the Reavers from Firefly/Serenity - savage space cannibals who lurk in debris fields, ambushing unsuspecting travelers. They are driven by insane aggression and decorate their ships with the remains of their victims.",
+  "gameVersion": "0.98a-RC8",
+  "totalConversion": "false",
+  "utility": "false",
+  "jars": ["jars/reavers.jar"],
+  "modPlugin": "data.scripts.ReaversModPlugin"
+}

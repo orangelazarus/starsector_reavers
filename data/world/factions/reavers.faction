@@ -1,0 +1,242 @@
+{
+  "id": "reavers",
+  "displayName": "Reavers",
+  "displayNameWithArticle": "the Reavers",
+  "displayNameLong": "Reavers",
+  "displayNameLongWithArticle": "the Reavers",
+  "logo": "graphics/factions/reavers/crest_reavers.png",
+  "crest": "graphics/factions/reavers/crest_reavers.png",
+  "shipNamePrefix": "",
+  "color": [255, 50, 50, 255],
+  "baseUIColor": [255, 50, 50, 255],
+  "darkUIColor": [80, 20, 20, 255],
+  "gridUIColor": [150, 30, 30, 255],
+  "brightUIColor": [200, 40, 40, 255],
+  "secondaryUIColor": [180, 40, 40, 255],
+  "secondarySegments": 0,
+  "showInIntelTab": true,
+  "factionColor": [255, 50, 50, 255],
+
+  "names": {
+    "old english": 1,
+    "modern": 1,
+    "world": 1,
+    "future": 1,
+    "myth": 1
+  },
+
+  "portraits": {
+    "standard_male": 10,
+    "standard_female": 0,
+    "soldier_male": 20,
+    "soldier_female": 0
+  },
+
+  "voices": {
+    "personality": ["aggressive", "steady"],
+    "gender": ["male"]
+  },
+
+  "music": {
+    "encounter_hostile": "music_tritach_encounter",
+    "encounter_neutral": "music_tritach_encounter"
+  },
+
+  "ranks": {
+    "ranks": {
+      "factionLeader": {"name": "Alpha"},
+      "spaceCommander": {"name": "Pack Leader"},
+      "spaceAdmiral": {"name": "War Chief"},
+      "spaceCaptain": {"name": "Ravager"}
+    },
+    "posts": {
+      "factionLeader": {"name": "Alpha Reaver"}
+    }
+  },
+
+  "fleetTypeNames": {
+    "trade": "Scavenger Pack",
+    "tradeLiner": "Raiding Party",
+    "smallTrader": "Hunting Pack",
+    "patrolSmall": "Stalkers",
+    "patrolMedium": "War Pack",
+    "patrolLarge": "Reaver Horde",
+    "battlestation": "Corpse Nest"
+  },
+
+  "knownShips": {
+    "tags": ["base_bp", "lowtech_bp", "midline_bp", "remnant"],
+    "hulls": [
+      "dram",
+      "buffalo",
+      "buffalo2",
+      "valkyrie",
+      "lasher",
+      "hound",
+      "cerberus",
+      "hammerhead",
+      "enforcer",
+      "falcon",
+      "eagle",
+      "dominator",
+      "condor",
+      "venture"
+    ]
+  },
+
+  "priorityShips": {
+    "tags": [],
+    "hulls": []
+  },
+
+  "knownFighters": {
+    "tags": ["base_bp", "lowtech_bp", "midline_bp"],
+    "fighters": [
+      "talon_wing",
+      "thunder_wing",
+      "claw_wing",
+      "broadsword_wing",
+      "piranha_wing"
+    ]
+  },
+
+  "priorityFighters": {
+    "tags": [],
+    "fighters": []
+  },
+
+  "knownWeapons": {
+    "tags": ["base_bp", "lowtech_bp", "midline_bp", "missile_bp"],
+    "weapons": [
+      "lightneedler",
+      "railgun",
+      "chaingun",
+      "vulcan",
+      "lightmg",
+      "heavymg",
+      "flak",
+      "hveldriver",
+      "gauss",
+      "hephag",
+      "hellbore",
+      "lightac",
+      "lightdualac",
+      "devastator"
+    ]
+  },
+
+  "priorityWeapons": {
+    "tags": [],
+    "weapons": []
+  },
+
+  "knownHullMods": {
+    "tags": ["base_bp"],
+    "hullMods": [
+      "advancedshieldemitter",
+      "turretgyros",
+      "armoredweapons",
+      "augmentedengines",
+      "converted_hangar",
+      "eccm",
+      "expanded_cargo_holds",
+      "magazines",
+      "missleracks"
+    ]
+  },
+
+  "factionDoctrine": {
+    "warships": 5,
+    "carriers": 1,
+    "phaseShips": 0,
+
+    "officerQuality": 1,
+    "shipQuality": 2,
+    "numShips": 5,
+
+    "shipSize": 3,
+
+    "aggression": 5,
+
+    "combatFreighterProbability": 0.5,
+    "autofitRandomizeProbability": 0.9,
+
+    "commanderSkillsShort": "aggressive_officer",
+    "commanderSkillsMedium": "aggressive_officer",
+    "commanderSkillsLong": "aggressive_officer",
+    "commanderSkills": [
+      "coordinated_maneuvers",
+      "crew_training",
+      "officer_training",
+      "fighter_doctrine"
+    ]
+  },
+
+  "shipRoles": {
+    "carrierSmall": {
+      "condor_Attack": 10
+    },
+    "carrierMedium": {
+    },
+    "carrierLarge": {
+    },
+    "freighterSmall": {
+      "dram_Light": 10
+    },
+    "freighterMedium": {
+      "buffalo2_FS": 10
+    },
+    "freighterLarge": {
+    },
+    "tankerSmall": {
+      "dram_Light": 10
+    },
+    "tankerMedium": {
+    },
+    "tankerLarge": {
+    },
+    "personnelSmall": {
+    },
+    "personnelMedium": {
+    },
+    "personnelLarge": {
+    },
+    "linerSmall": {
+    },
+    "linerMedium": {
+    },
+    "linerLarge": {
+    },
+    "combatSmall": {
+      "hound_Attack": 10,
+      "lasher_CS": 10,
+      "valkyrie_Attack": 5
+    },
+    "combatMedium": {
+      "hammerhead_Assault": 10,
+      "enforcer_Assault": 10,
+      "falcon_Attack": 8
+    },
+    "combatLarge": {
+      "eagle_Assault": 10,
+      "dominator_Assault": 10
+    },
+    "combatCapital": {
+    }
+  },
+
+  "illegalCommodities": [],
+
+  "internalComms": "reaver_internal",
+
+  "custom": {
+    "engagesInHostilities": true,
+    "fightToTheLast": true,
+    "punitiveExpeditionData": {
+      "vsCompetitors": false,
+      "vsFreePort": false,
+      "canBombard": true,
+      "territorial": false
+    }
+  }
+}
