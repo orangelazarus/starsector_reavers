@@ -4,19 +4,53 @@
   "displayNameWithArticle": "the Reavers",
   "displayNameLong": "Reavers",
   "displayNameLongWithArticle": "the Reavers",
-  "logo": "graphics/factions/reavers/crest_reavers.png",
-  "crest": "graphics/factions/reavers/crest_reavers.png",
+  "logo": "graphics/factions/pirates.png",
+  "crest": "graphics/factions/crest_pirates.png",
   "shipNamePrefix": "",
-  "color": [255, 50, 50, 255],
-  "baseUIColor": [255, 50, 50, 255],
-  "darkUIColor": [80, 20, 20, 255],
-  "gridUIColor": [150, 30, 30, 255],
-  "brightUIColor": [200, 40, 40, 255],
-  "secondaryUIColor": [180, 40, 40, 255],
+  "color": [
+    255,
+    50,
+    50,
+    255
+  ],
+  "baseUIColor": [
+    255,
+    50,
+    50,
+    255
+  ],
+  "darkUIColor": [
+    80,
+    20,
+    20,
+    255
+  ],
+  "gridUIColor": [
+    150,
+    30,
+    30,
+    255
+  ],
+  "brightUIColor": [
+    200,
+    40,
+    40,
+    255
+  ],
+  "secondaryUIColor": [
+    180,
+    40,
+    40,
+    255
+  ],
   "secondarySegments": 0,
   "showInIntelTab": true,
-  "factionColor": [255, 50, 50, 255],
-
+  "factionColor": [
+    255,
+    50,
+    50,
+    255
+  ],
   "names": {
     "old english": 1,
     "modern": 1,
@@ -24,36 +58,59 @@
     "future": 1,
     "myth": 1
   },
-
   "portraits": {
-    "standard_male": 10,
-    "standard_female": 0,
-    "soldier_male": 20,
-    "soldier_female": 0
+    "standard_male": [
+      "graphics/portraits/portrait_pirate02.png",
+      "graphics/portraits/portrait_pirate03.png",
+      "graphics/portraits/portrait_pirate07.png",
+      "graphics/portraits/portrait_pirate10.png",
+      "graphics/portraits/portrait_pirate11.png",
+      "graphics/portraits/portrait_pirate12.png",
+      "graphics/portraits/portrait_pirate13.png",
+      "graphics/portraits/portrait_pirate14.png",
+      "graphics/portraits/portrait_pirate15.png",
+      "graphics/portraits/portrait_pirate19.png",
+      "graphics/portraits/portrait_pirate20.png"
+    ]
   },
-
   "voices": {
-    "personality": ["aggressive", "steady"],
-    "gender": ["male"]
-  },
-
-  "music": {
-    "encounter_hostile": "music_tritach_encounter",
-    "encounter_neutral": "music_tritach_encounter"
-  },
-
-  "ranks": {
-    "ranks": {
-      "factionLeader": {"name": "Alpha"},
-      "spaceCommander": {"name": "Pack Leader"},
-      "spaceAdmiral": {"name": "War Chief"},
-      "spaceCaptain": {"name": "Ravager"}
+    "LOW": {
+      "soldier": 5,
+      "spacer": 5
     },
-    "posts": {
-      "factionLeader": {"name": "Alpha Reaver"}
+    "MEDIUM": {
+      "soldier": 5,
+      "villain": 5
+    },
+    "HIGH": {
+      "villain": 10
     }
   },
-
+  "music": {
+    "encounter_hostile": "music_tritach_encounter_hostile",
+    "encounter_neutral": "music_tritach_encounter_neutral"
+  },
+  "ranks": {
+    "ranks": {
+      "factionLeader": {
+        "name": "Alpha"
+      },
+      "spaceCommander": {
+        "name": "Pack Leader"
+      },
+      "spaceAdmiral": {
+        "name": "War Chief"
+      },
+      "spaceCaptain": {
+        "name": "Ravager"
+      }
+    },
+    "posts": {
+      "factionLeader": {
+        "name": "Alpha Reaver"
+      }
+    }
+  },
   "fleetTypeNames": {
     "trade": "Scavenger Pack",
     "tradeLiner": "Raiding Party",
@@ -63,9 +120,12 @@
     "patrolLarge": "Reaver Horde",
     "battlestation": "Corpse Nest"
   },
-
   "knownShips": {
-    "tags": ["base_bp", "lowtech_bp", "midline_bp", "remnant"],
+    "tags": [
+      "base_bp",
+      "lowtech_bp",
+      "midline_bp"
+    ],
     "hulls": [
       "dram",
       "buffalo",
@@ -83,14 +143,16 @@
       "venture"
     ]
   },
-
   "priorityShips": {
     "tags": [],
     "hulls": []
   },
-
   "knownFighters": {
-    "tags": ["base_bp", "lowtech_bp", "midline_bp"],
+    "tags": [
+      "base_bp",
+      "lowtech_bp",
+      "midline_bp"
+    ],
     "fighters": [
       "talon_wing",
       "thunder_wing",
@@ -99,14 +161,17 @@
       "piranha_wing"
     ]
   },
-
   "priorityFighters": {
     "tags": [],
     "fighters": []
   },
-
   "knownWeapons": {
-    "tags": ["base_bp", "lowtech_bp", "midline_bp", "missile_bp"],
+    "tags": [
+      "base_bp",
+      "lowtech_bp",
+      "midline_bp",
+      "missile_bp"
+    ],
     "weapons": [
       "lightneedler",
       "railgun",
@@ -124,14 +189,14 @@
       "devastator"
     ]
   },
-
   "priorityWeapons": {
     "tags": [],
     "weapons": []
   },
-
   "knownHullMods": {
-    "tags": ["base_bp"],
+    "tags": [
+      "base_bp"
+    ],
     "hullMods": [
       "advancedshieldemitter",
       "turretgyros",
@@ -144,26 +209,17 @@
       "missleracks"
     ]
   },
-
   "factionDoctrine": {
     "warships": 5,
     "carriers": 1,
     "phaseShips": 0,
-
     "officerQuality": 1,
     "shipQuality": 2,
     "numShips": 5,
-
     "shipSize": 3,
-
     "aggression": 5,
-
     "combatFreighterProbability": 0.5,
     "autofitRandomizeProbability": 0.9,
-
-    "commanderSkillsShort": "aggressive_officer",
-    "commanderSkillsMedium": "aggressive_officer",
-    "commanderSkillsLong": "aggressive_officer",
     "commanderSkills": [
       "coordinated_maneuvers",
       "crew_training",
@@ -171,49 +227,37 @@
       "fighter_doctrine"
     ]
   },
-
   "shipRoles": {
     "carrierSmall": {
       "condor_Attack": 10
     },
-    "carrierMedium": {
-    },
-    "carrierLarge": {
-    },
+    "carrierMedium": {},
+    "carrierLarge": {},
     "freighterSmall": {
       "dram_Light": 10
     },
     "freighterMedium": {
       "buffalo2_FS": 10
     },
-    "freighterLarge": {
-    },
+    "freighterLarge": {},
     "tankerSmall": {
       "dram_Light": 10
     },
-    "tankerMedium": {
-    },
-    "tankerLarge": {
-    },
-    "personnelSmall": {
-    },
-    "personnelMedium": {
-    },
-    "personnelLarge": {
-    },
-    "linerSmall": {
-    },
-    "linerMedium": {
-    },
-    "linerLarge": {
-    },
+    "tankerMedium": {},
+    "tankerLarge": {},
+    "personnelSmall": {},
+    "personnelMedium": {},
+    "personnelLarge": {},
+    "linerSmall": {},
+    "linerMedium": {},
+    "linerLarge": {},
     "combatSmall": {
-      "hound_Attack": 10,
+      "hound_d_pirates_Standard": 10,
       "lasher_CS": 10,
-      "valkyrie_Attack": 5
+      "valkyrie_Elite": 5
     },
     "combatMedium": {
-      "hammerhead_Assault": 10,
+      "hammerhead_Balanced": 10,
       "enforcer_Assault": 10,
       "falcon_Attack": 8
     },
@@ -221,14 +265,9 @@
       "eagle_Assault": 10,
       "dominator_Assault": 10
     },
-    "combatCapital": {
-    }
+    "combatCapital": {}
   },
-
   "illegalCommodities": [],
-
-  "internalComms": "reaver_internal",
-
   "custom": {
     "engagesInHostilities": true,
     "fightToTheLast": true,

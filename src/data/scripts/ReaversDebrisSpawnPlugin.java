@@ -8,6 +8,9 @@ import com.fs.starfarer.api.impl.campaign.ids.Factions;
 import com.fs.starfarer.api.impl.campaign.ids.FleetTypes;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetFactoryV3;
 import com.fs.starfarer.api.impl.campaign.fleets.FleetParamsV3;
+import com.fs.starfarer.api.impl.campaign.ids.Terrain;
+import com.fs.starfarer.api.impl.campaign.terrain.DebrisFieldTerrainPlugin;
+import com.fs.starfarer.api.util.Misc;
 import com.fs.starfarer.api.util.IntervalUtil;
 import org.lwjgl.util.vector.Vector2f;
 
@@ -16,7 +19,7 @@ import java.util.Random;
 /**
  * Plugin that spawns Reaver ambush fleets in debris fields
  */
-public class ReaversDebrisSpawnPlugin extends BaseCampaignEventPlugin implements EveryFrameScript {
+public class ReaversDebrisSpawnPlugin implements EveryFrameScript {
 
     private IntervalUtil checkInterval = new IntervalUtil(5f, 10f);
     private Random random = new Random();
@@ -36,11 +39,11 @@ public class ReaversDebrisSpawnPlugin extends BaseCampaignEventPlugin implements
 
             // Check if player is near a debris field
             for (CampaignTerrainAPI terrain : location.getTerrainCopy()) {
-                if (terrain.getType().equals("debris_field")) {
-                    float distance = terrain.getLocation().distance(playerFleet.getLocation());
+                if (Terrain.DEBRIS_FIELD.equals(terrain.getType())) {
+                    float distance = Misc.getDistance(terrain.getLocation(), playerFleet.getLocation());
 
                     // If player is within debris field or close to it
-                    if (distance < terrain.getRadius() + 500f) {
+                    if (distance < debrisRadius(terrain) + 500f) {
                         // 10% chance per check when near debris field
                         if (random.nextFloat() < 0.1f) {
                             spawnReaverAmbush(location, terrain);
@@ -58,7 +61,7 @@ public class ReaversDebrisSpawnPlugin extends BaseCampaignEventPlugin implements
         // Don't spawn if there are already Reaver fleets nearby
         for (CampaignFleetAPI fleet : location.getFleets()) {
             if (fleet.getFaction().getId().equals("reavers")) {
-                float distance = fleet.getLocation().distance(playerFleet.getLocation());
+                float distance = Misc.getDistance(fleet.getLocation(), playerFleet.getLocation());
                 if (distance < 2000f) {
                     return; // Already have nearby Reavers
                 }
@@ -103,7 +106,7 @@ public class ReaversDebrisSpawnPlugin extends BaseCampaignEventPlugin implements
             fleet.addAssignment(FleetAssignment.INTERCEPT, playerFleet, 1000f);
 
             // Add some flavor text if player is close enough to see
-            if (playerFleet.getLocation().distance(spawnLocation) < 1500f) {
+            if (Misc.getDistance(playerFleet.getLocation(), spawnLocation) < 1500f) {
                 Global.getSector().getCampaignUI().addMessage(
                     "WARNING: Hostile contacts detected in debris field!",
                     Global.getSector().getFaction("reavers").getBaseUIColor()
@@ -115,12 +118,21 @@ public class ReaversDebrisSpawnPlugin extends BaseCampaignEventPlugin implements
     private Vector2f getRandomLocationInDebrisField(CampaignTerrainAPI terrain) {
         Random rand = new Random();
         float angle = rand.nextFloat() * 360f;
-        float distance = rand.nextFloat() * terrain.getRadius() * 0.7f; // Stay within 70% of radius
+        float distance = rand.nextFloat() * debrisRadius(terrain) * 0.7f; // Stay within 70% of radius
 
         float x = terrain.getLocation().x + (float)(Math.cos(Math.toRadians(angle)) * distance);
         float y = terrain.getLocation().y + (float)(Math.sin(Math.toRadians(angle)) * distance);
 
         return new Vector2f(x, y);
+    }
+
+    /** Outer radius of a debris field (terrain entities themselves report a radius of 0). */
+    private static float debrisRadius(CampaignTerrainAPI terrain) {
+        if (terrain.getPlugin() instanceof DebrisFieldTerrainPlugin) {
+            DebrisFieldTerrainPlugin plugin = (DebrisFieldTerrainPlugin) terrain.getPlugin();
+            return plugin.getParams().middleRadius + plugin.getParams().bandWidthInEngine / 2f;
+        }
+        return terrain.getRadius();
     }
 
     @Override

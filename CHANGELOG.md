@@ -2,7 +2,15 @@
 
 All notable changes to the Reavers mod will be documented in this file.
 
-## [1.0.0] - 2026-03-07
+## [1.0.0] - 2026-12-08
+
+### Fixed
+- Code now compiles against the Starsector 0.98a API (debris fields, mod plugin, ambush script)
+- Faction is registered in `data/world/factions/factions.csv` so it actually loads
+- Faction uses vanilla pirate crest/logo and portraits instead of missing images
+- Replaced nonexistent ship variants (hound, valkyrie, hammerhead) and invalid music IDs
+
+## [1.0.0-draft] - 2026-03-07
 
 ### Added
 - Initial release of Reavers mod

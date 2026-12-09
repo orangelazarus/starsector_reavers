@@ -53,33 +53,10 @@ public class ReaverHomeSystem {
         // Add asteroid field
         system.addAsteroidBelt(star, 150, 4000, 256, 150, 250, Terrain.ASTEROID_BELT, "Corpse Belt");
 
-        // Create massive debris fields throughout system
-        SectorEntityToken debris1 = Misc.addDebrisField(system,
-                Misc.random.nextFloat() * 360f,
-                3,
-                2000f,
-                3500f,
-                star);
-        DebrisFieldTerrainPlugin plugin1 = (DebrisFieldTerrainPlugin) debris1.getTerrainCopy().get(0).getPlugin();
-        plugin1.getParams().density = DebrisFieldTerrainPlugin.DebrisFieldParams.DebrisFieldSource.MIXED.maxDensity;
-
-        SectorEntityToken debris2 = Misc.addDebrisField(system,
-                Misc.random.nextFloat() * 360f,
-                4,
-                2500f,
-                4500f,
-                star);
-        DebrisFieldTerrainPlugin plugin2 = (DebrisFieldTerrainPlugin) debris2.getTerrainCopy().get(0).getPlugin();
-        plugin2.getParams().density = DebrisFieldTerrainPlugin.DebrisFieldParams.DebrisFieldSource.MIXED.maxDensity;
-
-        SectorEntityToken debris3 = Misc.addDebrisField(system,
-                Misc.random.nextFloat() * 360f,
-                3,
-                3000f,
-                5000f,
-                star);
-        DebrisFieldTerrainPlugin plugin3 = (DebrisFieldTerrainPlugin) debris3.getTerrainCopy().get(0).getPlugin();
-        plugin3.getParams().density = DebrisFieldTerrainPlugin.DebrisFieldParams.DebrisFieldSource.MIXED.maxDensity;
+        // Create massive, permanent debris fields throughout the system
+        addDebrisField(system, star, 2750f, 750f);
+        addDebrisField(system, star, 3500f, 1000f);
+        addDebrisField(system, star, 4000f, 1000f);
 
         // Add some derelict stations in debris
         SectorEntityToken station1 = system.addCustomEntity("reaver_derelict_1",
@@ -110,5 +87,21 @@ public class ReaverHomeSystem {
 
         // Make system accessible from hyperspace
         system.autogenerateHyperspaceJumpPoints(true, true);
+    }
+
+    /** A dense, permanent debris field orbiting the star at the given distance. */
+    private static void addDebrisField(StarSystemAPI system, SectorEntityToken star, float orbitRadius, float width) {
+        DebrisFieldTerrainPlugin.DebrisFieldParams params = new DebrisFieldTerrainPlugin.DebrisFieldParams(
+                width,        // band width
+                1f,           // density (max)
+                10000000f,    // lasts (days): effectively forever
+                0f);          // no glow
+        params.source = DebrisFieldTerrainPlugin.DebrisFieldSource.MIXED;
+        params.baseSalvageXP = 500;
+
+        SectorEntityToken debris = Misc.addDebrisField(system, params, StarSystemGenerator.random);
+        debris.setSensorProfile(1000f);
+        debris.setDiscoverable(null);
+        debris.setCircularOrbit(star, Misc.random.nextFloat() * 360f, orbitRadius, 250f);
     }
 }
